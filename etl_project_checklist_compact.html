@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Compact ELT/ETL Project Checklist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #2d3748;
+      padding: 2rem 1rem;
+    }
+    header { text-align: center; margin-bottom: 1.5rem; }
+    header h1 { font-size: 1.6rem; color: #1a202c; }
+    header p { color: #718096; margin-top: 0.4rem; font-size: 0.92rem; }
+
+    .toc {
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .toc-label { font-size: 0.8rem; font-weight: 600; color: #718096; margin-right: 0.2rem; }
+    .toc a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: #2b6cb0;
+      background: #ebf8ff;
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .overall-progress {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .overall-progress label { font-weight: 600; white-space: nowrap; }
+    .bar-wrap {
+      flex: 1;
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      background: #48bb78;
+    }
+    .pct { font-size: 0.82rem; color: #4a5568; white-space: nowrap; }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.48rem 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-reset { background: #fed7d7; color: #c53030; }
+    .btn-filter { background: #e9d8fd; color: #553c9a; }
+    .btn-filter.active { background: #553c9a; color: #fff; }
+    .btn-print { background: #bee3f8; color: #2b6cb0; }
+
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .section-number {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      background: #4299e1;
+      flex-shrink: 0;
+    }
+    .section-title { font-size: 1rem; font-weight: 700; flex: 1; }
+    .section-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 145px;
+    }
+    .section-progress .bar-wrap { height: 7px; }
+
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.34rem 0;
+      border-bottom: 1px solid #f7fafc;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: #4299e1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist label { font-size: 0.9rem; line-height: 1.35; cursor: pointer; }
+    .checklist li:not(.is-checked) label { color: #a0aec0; }
+
+    body.filter-selected .checklist li:not(.is-checked) { display: none; }
+    body.filter-selected .section:not(:has(li.is-checked)) { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0.8rem; }
+      .actions, .toc, .overall-progress, .section-progress { display: none !important; }
+      .section { box-shadow: none; border: 1px solid #e2e8f0; break-inside: avoid; }
+      .checklist li.print-unchecked { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Compact ELT/ETL Project Checklist</h1>
+    <p>Interactive checklist generated from etl_project_checklist_compact.md</p>
+  </header>
+
+  <nav class="toc">
+    <span class="toc-label">Jump to:</span>
+    <a href="#stage1">1</a><a href="#stage2">2</a><a href="#stage3">3</a><a href="#stage4">4</a><a href="#stage5">5</a>
+    <a href="#stage6">6</a><a href="#stage7">7</a><a href="#stage8">8</a><a href="#stage9">9</a><a href="#stage10">10</a>
+    <a href="#stage11">11</a><a href="#stage12">12</a><a href="#stage13">13</a><a href="#stage14">14</a><a href="#stage15">DoD</a>
+  </nav>
+
+  <div class="overall-progress">
+    <label>Overall</label>
+    <div class="bar-wrap"><div class="bar-fill" id="overall-bar"></div></div>
+    <span class="pct" id="overall-pct">0 / 0</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn-reset" onclick="resetAll()">Reset All</button>
+    <button class="btn-filter" id="btn-filter" onclick="toggleFilter()">Show Selected Only</button>
+    <button class="btn-print" onclick="window.print()">Print / Export PDF</button>
+  </div>
+
+  <div id="stage1" class="section p1">
+    <div class="section-header"><div class="section-number">1</div><div class="section-title">Architecture & Scope</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p1-bar"></div></div><span class="pct" id="p1-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p1-1"><label for="p1-1">Confirm pipeline pattern (ELT vs ETL) and document why it is used.</label></li>
+      <li><input type="checkbox" id="p1-2"><label for="p1-2">Confirm source types (databases, APIs, files).</label></li>
+      <li><input type="checkbox" id="p1-3"><label for="p1-3">Confirm orchestrator, extractor, loader, transformer, and monitoring tools.</label></li>
+      <li><input type="checkbox" id="p1-4"><label for="p1-4">Define data layers and ownership: raw, staging, intermediate, marts.</label></li>
+      <li><input type="checkbox" id="p1-5"><label for="p1-5">Confirm target warehouse/lake (Snowflake, BigQuery, Redshift, etc.).</label></li>
+    </ul>
+  </div>
+
+  <div id="stage2" class="section p2">
+    <div class="section-header"><div class="section-number">2</div><div class="section-title">Prerequisites & Environment Setup</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p2-bar"></div></div><span class="pct" id="p2-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p2-1"><label for="p2-1">Python 3.9+ installed.</label></li>
+      <li><input type="checkbox" id="p2-2"><label for="p2-2">Docker and Docker Compose installed.</label></li>
+      <li><input type="checkbox" id="p2-3"><label for="p2-3">dbt CLI + correct adapter installed.</label></li>
+      <li><input type="checkbox" id="p2-4"><label for="p2-4">Access credentials available for all sources and target systems.</label></li>
+      <li><input type="checkbox" id="p2-5"><label for="p2-5">Repository cloned and project directory opened.</label></li>
+      <li><input type="checkbox" id="p2-6"><label for="p2-6">Virtual environment created and activated.</label></li>
+      <li><input type="checkbox" id="p2-7"><label for="p2-7">Project dependencies installed.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage3" class="section p3">
+    <div class="section-header"><div class="section-number">3</div><div class="section-title">dbt Setup</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p3-bar"></div></div><span class="pct" id="p3-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p3-1"><label for="p3-1">~/.dbt/profiles.yml created/updated.</label></li>
+      <li><input type="checkbox" id="p3-2"><label for="p3-2">dev and prod targets configured (account, user, role, DB, warehouse, schema, threads).</label></li>
+      <li><input type="checkbox" id="p3-3"><label for="p3-3">dbt debug passes.</label></li>
+      <li><input type="checkbox" id="p3-4"><label for="p3-4">dbt deps completes successfully.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage4" class="section p4">
+    <div class="section-header"><div class="section-number">4</div><div class="section-title">Infrastructure Bring-up</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p4-bar"></div></div><span class="pct" id="p4-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p4-1"><label for="p4-1">Run infrastructure services with Docker Compose.</label></li>
+      <li><input type="checkbox" id="p4-2"><label for="p4-2">Verify required services are healthy (PostgreSQL, Redis, Airflow).</label></li>
+      <li><input type="checkbox" id="p4-3"><label for="p4-3">Confirm Airflow UI is reachable.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage5" class="section p5">
+    <div class="section-header"><div class="section-number">5</div><div class="section-title">Pipeline Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p5-bar"></div></div><span class="pct" id="p5-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p5-1"><label for="p5-1">.env file created in project root.</label></li>
+      <li><input type="checkbox" id="p5-2"><label for="p5-2">Source DB variables set (host, port, db, user, password).</label></li>
+      <li><input type="checkbox" id="p5-3"><label for="p5-3">Target warehouse variables set (account/db/schema/user/password/role/size).</label></li>
+      <li><input type="checkbox" id="p5-4"><label for="p5-4">Runtime variables set (PIPELINE_ENV, BATCH_SIZE, MAX_RETRIES, LOG_LEVEL).</label></li>
+      <li><input type="checkbox" id="p5-5"><label for="p5-5">config.yaml created/updated.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage6" class="section p6">
+    <div class="section-header"><div class="section-number">6</div><div class="section-title">Source & Extraction Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p6-bar"></div></div><span class="pct" id="p6-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p6-1"><label for="p6-1">Pipeline name, schedule, timeout, and failure notifications configured.</label></li>
+      <li><input type="checkbox" id="p6-2"><label for="p6-2">Source list defined (name, type, schema, tables).</label></li>
+      <li><input type="checkbox" id="p6-3"><label for="p6-3">Extraction mode selected (full or incremental).</label></li>
+      <li><input type="checkbox" id="p6-4"><label for="p6-4">Watermark column defined for incremental loads.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage7" class="section p7">
+    <div class="section-header"><div class="section-number">7</div><div class="section-title">Load Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p7-bar"></div></div><span class="pct" id="p7-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p7-1"><label for="p7-1">Target platform confirmed.</label></li>
+      <li><input type="checkbox" id="p7-2"><label for="p7-2">Raw landing schema configured.</label></li>
+      <li><input type="checkbox" id="p7-3"><label for="p7-3">Write mode set correctly for raw (append for ELT raw layer).</label></li>
+      <li><input type="checkbox" id="p7-4"><label for="p7-4">Raw-history retention approach confirmed.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage8" class="section p8">
+    <div class="section-header"><div class="section-number">8</div><div class="section-title">Transform Configuration (dbt)</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p8-bar"></div></div><span class="pct" id="p8-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p8-1"><label for="p8-1">dbt project path and target environment configured.</label></li>
+      <li><input type="checkbox" id="p8-2"><label for="p8-2">Model layers selected (staging, intermediate, marts).</label></li>
+      <li><input type="checkbox" id="p8-3"><label for="p8-3">dbt project structure validated (models/tests/macros/seeds/project file).</label></li>
+      <li><input type="checkbox" id="p8-4"><label for="p8-4">Naming standards for stg_*, int_*, dim_*, fct_* confirmed.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage9" class="section p9">
+    <div class="section-header"><div class="section-number">9</div><div class="section-title">Alerting & Notifications</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p9-bar"></div></div><span class="pct" id="p9-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p9-1"><label for="p9-1">Slack webhook configured (if used).</label></li>
+      <li><input type="checkbox" id="p9-2"><label for="p9-2">On-call email recipients configured.</label></li>
+      <li><input type="checkbox" id="p9-3"><label for="p9-3">Notification events defined (failure, sla_breach).</label></li>
+    </ul>
+  </div>
+
+  <div id="stage10" class="section p10">
+    <div class="section-header"><div class="section-number">10</div><div class="section-title">Execution Checklist</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p10-bar"></div></div><span class="pct" id="p10-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p10-1"><label for="p10-1">Full pipeline run validated.</label></li>
+      <li><input type="checkbox" id="p10-2"><label for="p10-2">Extract-load stage-only run validated.</label></li>
+      <li><input type="checkbox" id="p10-3"><label for="p10-3">Transform stage-only run validated.</label></li>
+      <li><input type="checkbox" id="p10-4"><label for="p10-4">Date backfill execution validated.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage11" class="section p11">
+    <div class="section-header"><div class="section-number">11</div><div class="section-title">dbt Run & Data Quality</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p11-bar"></div></div><span class="pct" id="p11-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p11-1"><label for="p11-1">dbt run (all models) completes.</label></li>
+      <li><input type="checkbox" id="p11-2"><label for="p11-2">Layer-level model runs (staging, marts) complete.</label></li>
+      <li><input type="checkbox" id="p11-3"><label for="p11-3">Critical model run(s) complete (example: fct_orders).</label></li>
+      <li><input type="checkbox" id="p11-4"><label for="p11-4">Source-scoped run(s) complete (example: source:transactions_db+).</label></li>
+      <li><input type="checkbox" id="p11-5"><label for="p11-5">dbt test passes for all required layers.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage12" class="section p12">
+    <div class="section-header"><div class="section-number">12</div><div class="section-title">Orchestration Operations</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p12-bar"></div></div><span class="pct" id="p12-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p12-1"><label for="p12-1">Airflow DAG exists (example: main_elt_pipeline).</label></li>
+      <li><input type="checkbox" id="p12-2"><label for="p12-2">Manual trigger tested.</label></li>
+      <li><input type="checkbox" id="p12-3"><label for="p12-3">Scheduled execution verified.</label></li>
+      <li><input type="checkbox" id="p12-4"><label for="p12-4">Run logs and task states reviewed after execution.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage13" class="section p13">
+    <div class="section-header"><div class="section-number">13</div><div class="section-title">Monitoring, Reliability & Governance</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p13-bar"></div></div><span class="pct" id="p13-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p13-1"><label for="p13-1">Logging and alerting are enabled and actionable.</label></li>
+      <li><input type="checkbox" id="p13-2"><label for="p13-2">Retry and timeout behavior validated.</label></li>
+      <li><input type="checkbox" id="p13-3"><label for="p13-3">Data quality checks mapped to SLAs/SLOs.</label></li>
+      <li><input type="checkbox" id="p13-4"><label for="p13-4">Secrets and credentials are secured (no plaintext in repo).</label></li>
+      <li><input type="checkbox" id="p13-5"><label for="p13-5">Access controls follow least-privilege principle.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage14" class="section p14">
+    <div class="section-header"><div class="section-number">14</div><div class="section-title">Documentation & Handover</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p14-bar"></div></div><span class="pct" id="p14-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p14-1"><label for="p14-1">Runbook for normal operations documented.</label></li>
+      <li><input type="checkbox" id="p14-2"><label for="p14-2">Failure/recovery steps documented.</label></li>
+      <li><input type="checkbox" id="p14-3"><label for="p14-3">Ownership and on-call responsibilities documented.</label></li>
+      <li><input type="checkbox" id="p14-4"><label for="p14-4">Last update date recorded in project docs.</label></li>
+    </ul>
+  </div>
+
+  <div id="stage15" class="section p15">
+    <div class="section-header"><div class="section-number">✓</div><div class="section-title">Definition of Done (Project Level)</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p15-bar"></div></div><span class="pct" id="p15-pct">0/0</span></div></div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p15-1"><label for="p15-1">Pipeline runs end-to-end on schedule.</label></li>
+      <li><input type="checkbox" id="p15-2"><label for="p15-2">Data lands in raw and transforms to marts successfully.</label></li>
+      <li><input type="checkbox" id="p15-3"><label for="p15-3">Data quality tests pass for critical models.</label></li>
+      <li><input type="checkbox" id="p15-4"><label for="p15-4">Alerts trigger correctly for failure/SLA breach.</label></li>
+      <li><input type="checkbox" id="p15-5"><label for="p15-5">Operations team can run and troubleshoot using the runbook.</label></li>
+    </ul>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: 'p1', prefix: 'p1-', count: 5 },
+      { id: 'p2', prefix: 'p2-', count: 7 },
+      { id: 'p3', prefix: 'p3-', count: 4 },
+      { id: 'p4', prefix: 'p4-', count: 3 },
+      { id: 'p5', prefix: 'p5-', count: 5 },
+      { id: 'p6', prefix: 'p6-', count: 4 },
+      { id: 'p7', prefix: 'p7-', count: 4 },
+      { id: 'p8', prefix: 'p8-', count: 4 },
+      { id: 'p9', prefix: 'p9-', count: 3 },
+      { id: 'p10', prefix: 'p10-', count: 4 },
+      { id: 'p11', prefix: 'p11-', count: 5 },
+      { id: 'p12', prefix: 'p12-', count: 4 },
+      { id: 'p13', prefix: 'p13-', count: 5 },
+      { id: 'p14', prefix: 'p14-', count: 4 },
+      { id: 'p15', prefix: 'p15-', count: 5 }
+    ];
+
+    function getCheckboxes(prefix, count) {
+      const boxes = [];
+      for (let i = 1; i <= count; i++) {
+        const el = document.getElementById(prefix + i);
+        if (el) boxes.push(el);
+      }
+      return boxes;
+    }
+
+    function syncCheckedClasses() {
+      document.querySelectorAll('.checklist li').forEach(li => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        li.classList.toggle('is-checked', cb && cb.checked);
+      });
+    }
+
+    function updateProgress() {
+      let totalChecked = 0, totalAll = 0;
+
+      SECTIONS.forEach(({ id, prefix, count }) => {
+        const boxes = getCheckboxes(prefix, count);
+        const checked = boxes.filter(b => b.checked).length;
+        const all = boxes.length;
+        const pct = all ? Math.round((checked / all) * 100) : 0;
+
+        document.getElementById(id + '-bar').style.width = pct + '%';
+        document.getElementById(id + '-pct').textContent = checked + '/' + all;
+
+        totalChecked += checked;
+        totalAll += all;
+      });
+
+      const overallPct = totalAll ? Math.round((totalChecked / totalAll) * 100) : 0;
+      document.getElementById('overall-bar').style.width = overallPct + '%';
+      document.getElementById('overall-pct').textContent = totalChecked + ' / ' + totalAll + ' (' + overallPct + '%)';
+    }
+
+    function saveState() {
+      SECTIONS.forEach(({ prefix, count }) => {
+        getCheckboxes(prefix, count).forEach(cb => localStorage.setItem(cb.id, cb.checked));
+      });
+    }
+
+    function loadState() {
+      SECTIONS.forEach(({ prefix, count }) => {
+        getCheckboxes(prefix, count).forEach(cb => {
+          const saved = localStorage.getItem(cb.id);
+          if (saved === 'true') cb.checked = true;
+        });
+      });
+    }
+
+    function resetAll() {
+      if (!confirm('Reset all checkboxes?')) return;
+      SECTIONS.forEach(({ prefix, count }) => {
+        getCheckboxes(prefix, count).forEach(cb => {
+          cb.checked = false;
+          localStorage.removeItem(cb.id);
+        });
+      });
+      updateProgress();
+      syncCheckedClasses();
+    }
+
+    function toggleFilter() {
+      const btn = document.getElementById('btn-filter');
+      const on = document.body.classList.toggle('filter-selected');
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? 'Show All' : 'Show Selected Only';
+      if (on) syncCheckedClasses();
+    }
+
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('.checklist li').forEach(li => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        li.classList.toggle('print-unchecked', !cb.checked);
+      });
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.querySelectorAll('.checklist li').forEach(li => li.classList.remove('print-unchecked'));
+    });
+
+    SECTIONS.forEach(({ prefix, count }) => {
+      getCheckboxes(prefix, count).forEach(cb => {
+        cb.addEventListener('change', () => {
+          saveState();
+          updateProgress();
+          syncCheckedClasses();
+        });
+      });
+    });
+
+    loadState();
+    updateProgress();
+    syncCheckedClasses();
+  </script>
+</body>
+</html>
