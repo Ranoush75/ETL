@@ -1,758 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> ELT/ETL Project Checklist</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6f9;
-      color: #2d3748;
-      padding: 2rem 1rem;
-    }
-    header { text-align: center; margin-bottom: 1.5rem; }
-    header h1 { font-size: 1.6rem; color: #1a202c; }
-    header p { color: #718096; margin-top: 0.4rem; font-size: 0.92rem; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ETL Pipeline Intake Form</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .toc {
-      background: #fff;
-      border-radius: 12px;
-      padding: 0.8rem 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .toc-label { font-size: 0.8rem; font-weight: 600; color: #718096; margin-right: 0.2rem; }
-    .toc a {
-      text-decoration: none;
-      font-size: 0.78rem;
-      color: #2b6cb0;
-      background: #ebf8ff;
-      border-radius: 999px;
-      padding: 0.25rem 0.6rem;
-    }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
 
-    .overall-progress {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-    .overall-progress label { font-weight: 600; white-space: nowrap; }
-    .bar-wrap {
-      flex: 1;
-      background: #e2e8f0;
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-      background: #48bb78;
-    }
-    .pct { font-size: 0.82rem; color: #4a5568; white-space: nowrap; }
+  .page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f1f5f9;
+  }
+  .page-header p {
+    color: #94a3b8;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+  }
 
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-    button {
-      padding: 0.48rem 1rem;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .btn-reset { background: #fed7d7; color: #c53030; }
-    .btn-filter { background: #e9d8fd; color: #553c9a; }
-    .btn-filter.active { background: #553c9a; color: #fff; }
-    .btn-print { background: #bee3f8; color: #2b6cb0; }
+  .form-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 
-    .section {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.2rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 0.8rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .section-number {
-      width: 1.9rem;
-      height: 1.9rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-      background: #4299e1;
-      flex-shrink: 0;
-    }
-    .section-title { font-size: 1rem; font-weight: 700; flex: 1; }
-    .section-progress {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-width: 145px;
-    }
-    .section-progress .bar-wrap { height: 7px; }
+  /* ── Section card ── */
+  .section {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e2533;
+  }
 
-    .subsection {
-      margin-top: 0.8rem;
-    }
-    .subsection h3 {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #718096;
-      margin-bottom: 0.35rem;
-    }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .section-header .badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .section-header .sub {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.72rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
 
-    .checklist { list-style: none; }
-    .checklist li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      padding: 0.34rem 0;
-      border-bottom: 1px solid #f7fafc;
-    }
-    .checklist li:last-child { border-bottom: none; }
-    .checklist input[type="checkbox"] {
-      margin-top: 2px;
-      width: 16px;
-      height: 16px;
-      accent-color: #4299e1;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .item-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-    }
-    .checklist label { font-size: 0.9rem; line-height: 1.35; cursor: pointer; }
-    .checklist li:not(.is-checked) label { color: #a0aec0; }
-    .spec-input {
-      font-size: 0.81rem;
-      padding: 0.28rem 0.55rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      color: #4a5568;
-      background: #f7fafc;
-      outline: none;
-      width: 100%;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .spec-input:focus {
-      border-color: #4299e1;
-      background: #fff;
-    }
-    .spec-input::placeholder {
-      color: #cbd5e0;
-      font-style: italic;
-    }
+  /* Bronze */
+  .bronze .section-header { background: #1c1409; color: #e8a44a; border-bottom: 1px solid #2e1f08; }
+  .bronze .section-header .badge { background: #3b2205; color: #e8a44a; border: 1px solid #6b3d0e; }
 
-    body.filter-selected .checklist li:not(.is-checked) { display: none; }
-    body.filter-selected .section:not(:has(li.is-checked)) { display: none; }
+  /* Silver */
+  .silver .section-header { background: #141820; color: #b0bfd6; border-bottom: 1px solid #1e2533; }
+  .silver .section-header .badge { background: #1a2030; color: #b0bfd6; border: 1px solid #374a6a; }
 
-    @media print {
-      body { background: #fff; padding: 0.8rem; }
-      .actions, .toc, .overall-progress, .section-progress { display: none !important; }
-      .section { box-shadow: none; border: 1px solid #e2e8f0; break-inside: avoid; }
-      .checklist li.print-unchecked { display: none !important; }
-      .spec-print {
-        display: block;
-        font-size: 0.8rem;
-        color: #2d3748;
-        padding-top: 0.1rem;
-      }
-      .spec-input { display: none !important; }
-    }
-  </style>
+  /* Gold */
+  .gold .section-header { background: #191600; color: #f0cc4a; border-bottom: 1px solid #2e2800; }
+  .gold .section-header .badge { background: #2a2100; color: #f0cc4a; border: 1px solid #6b5e00; }
+
+  /* Infra / Ops */
+  .infra .section-header { background: #0e1620; color: #7dd3fc; border-bottom: 1px solid #162030; }
+  .infra .section-header .badge { background: #0c1a2e; color: #7dd3fc; border: 1px solid #1e4060; }
+
+  .ops .section-header { background: #100f1a; color: #c4b5fd; border-bottom: 1px solid #1a1830; }
+  .ops .section-header .badge { background: #130f22; color: #c4b5fd; border: 1px solid #3b2f6e; }
+
+  .section-body {
+    background: #141820;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  /* ── Field ── */
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  label .req { color: #f87171; margin-left: 2px; }
+  label .hint {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  input[type="text"],
+  textarea,
+  select {
+    background: #0f1117;
+    border: 1px solid #1e2d40;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.7rem;
+    width: 100%;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus { border-color: #3b82f6; }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  select { cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    padding-right: 2rem;
+  }
+  select option { background: #1e2533; }
+
+  /* ── Checkbox group ── */
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 400;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+  .checkbox-group input[type="checkbox"] {
+    width: 15px; height: 15px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ── Row split ── */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid #1e2533; margin: 0.2rem 0; }
+
+  /* ── Buttons ── */
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  button {
+    padding: 0.55rem 1.4rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  button:active { transform: scale(0.97); }
+
+  #btn-clear {
+    background: #1e2533;
+    color: #94a3b8;
+  }
+  #btn-clear:hover { background: #253045; }
+
+  #btn-copy {
+    background: #3b82f6;
+    color: #fff;
+  }
+  #btn-copy:hover { opacity: 0.88; }
+
+  .toast {
+    display: none;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #22c55e;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1> ELT/ETL Project Checklist</h1>
-    <p>Interactive checklist generated from ETL_checklist.md</p>
-  </header>
 
-  <nav class="toc">
-    <span class="toc-label">Jump to:</span>
-    <a href="#stage1">1</a><a href="#stage2">2</a><a href="#stage3">3</a><a href="#stage4">4</a><a href="#stage5">5</a>
-    <a href="#stage6">6</a><a href="#stage7">7</a><a href="#stage8">8</a><a href="#stage9">9</a><a href="#stage10">10</a>
-    <a href="#stage11">11</a><a href="#stage12">12</a><a href="#stage13">13</a><a href="#stage14">14</a><a href="#stage15">DoD</a>
-    <a href="#stage16">Options</a>
-    <a href="#stage17">Medallion</a>
-  </nav>
+<div class="page-header">
+  <h1>ETL Pipeline Intake Questionnaire</h1>
+  <p>Fill in all sections to capture your complete Bronze → Silver → Gold pipeline requirements.</p>
+</div>
 
-  <div class="overall-progress">
-    <label>Overall</label>
-    <div class="bar-wrap"><div class="bar-fill" id="overall-bar"></div></div>
-    <span class="pct" id="overall-pct">0 / 0</span>
-  </div>
+<form id="intake-form" class="form-wrapper" autocomplete="off">
 
-  <div class="actions">
-    <button class="btn-reset" onclick="resetAll()">Reset All</button>
-    <button class="btn-filter" id="btn-filter" onclick="toggleFilter()">Show Selected Only</button>
-    <button class="btn-print" onclick="window.print()">Print / Export PDF</button>
-  </div>
-
-  <div id="stage1" class="section p1">
-    <div class="section-header"><div class="section-number">1</div><div class="section-title">Architecture & Scope</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p1-bar"></div></div><span class="pct" id="p1-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p1-1"><label for="p1-1">Confirm pipeline pattern (ELT vs ETL) and document why it is used.</label></li>
-      <li><input type="checkbox" id="p1-2"><label for="p1-2">Confirm source types (databases, APIs, files).</label></li>
-      <li><input type="checkbox" id="p1-3"><label for="p1-3">Confirm orchestrator, extractor, loader, transformer, and monitoring tools.</label></li>
-      <li><input type="checkbox" id="p1-4"><label for="p1-4">Define data layers: raw, staging, intermediate, marts, Warehouse, Medallion Pipeline.</label></li>
-      <li><input type="checkbox" id="p1-5"><label for="p1-5">Confirm target warehouse/lake (Snowflake, BigQuery, Redshift, PostgreSQL, etc.).</label></li>
-    </ul>
-  </div>
-
-  <div id="stage2" class="section p2">
-    <div class="section-header"><div class="section-number">2</div><div class="section-title">Prerequisites & Environment Setup</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p2-bar"></div></div><span class="pct" id="p2-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p2-1"><label for="p2-1"> Install Python 3.9+ </label></li>
-      <li><input type="checkbox" id="p2-2"><label for="p2-2"> Install required Python libraries </label></li>
-      <li><input type="checkbox" id="p2-2"><label for="p2-2">Docker and Docker Compose installed.</label></li>
-      <li><input type="checkbox" id="p2-3"><label for="p2-3">dbt CLI + correct adapter installed.</label></li>
-      <li><input type="checkbox" id="p2-4"><label for="p2-4"> Save credentials for all sources and target systems in a .env file. and SECURE FROM GitHub UPLOAD </label></li>
-      <li><input type="checkbox" id="p2-5"><label for="p2-5">CLONE THE Repository and project directory opened.</label></li>
-      <li><input type="checkbox" id="p2-6"><label for="p2-6">Create and activate virtual environment.</label></li>
-      <li><input type="checkbox" id="p2-7"><label for="p2-7">Install project dependencies.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage3" class="section p3">
-    <div class="section-header"><div class="section-number">3</div><div class="section-title">dbt Setup</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p3-bar"></div></div><span class="pct" id="p3-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p3-1"><label for="p3-1"> Create   /update ~/.dbt/profiles.yml  </label></li>
-      <li><input type="checkbox" id="p3-2"><label for="p3-2"> Configure dev and prod targets  databases (account, user, role, DB, warehouse, schema, threads).</label></li>
-      <li><input type="checkbox" id="p3-3"><label for="p3-3">  Run UNIT TESTS EACH STEP on the way </label></li>
-    </ul>
-  </div>
-
-  <div id="stage4" class="section p4">
-    <div class="section-header"><div class="section-number">4</div><div class="section-title">Infrastructure Bring-up</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p4-bar"></div></div><span class="pct" id="p4-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p4-1"><label for="p4-1">Run infrastructure services with Docker Compose.</label></li>
-      <li><input type="checkbox" id="p4-2"><label for="p4-2">Verify required services are healthy (PostgreSQL, Redis, Airflow).</label></li>
-      <li><input type="checkbox" id="p4-3"><label for="p4-3">Confirm Airflow UI is reachable.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage5" class="section p5">
-    <div class="section-header"><div class="section-number">5</div><div class="section-title">Pipeline Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p5-bar"></div></div><span class="pct" id="p5-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p5-1"><label for="p5-1"> Create/update .env file in project root.</label></li>
-      <li><input type="checkbox" id="p5-2"><label for="p5-2">Set source DB credentials (host, port, db, user, password).</label></li>
-      <li><input type="checkbox" id="p5-3"><label for="p5-3">Set target warehouse Credentials (account/db/schema/user/password/role/size).</label></li>
-      <li><input type="checkbox" id="p5-4"><label for="p5-4"> Set Runtime variables  (PIPELINE_ENV, BATCH_SIZE, MAX_RETRIES, LOG_LEVEL).</label></li>
-      <li><input type="checkbox" id="p5-5"><label for="p5-5"> Create/update config.yaml </label></li>
-    </ul>
-  </div>
-
-  <div id="stage6" class="section p6">
-    <div class="section-header"><div class="section-number">6</div><div class="section-title">Source & Extraction Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p6-bar"></div></div><span class="pct" id="p6-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p6-1"><label for="p6-1">Configure Pipeline name, schedule, timeout, and failure notifications.</label></li>
-      <li><input type="checkbox" id="p6-2"><label for="p6-2"> Define Source list (name, type, schema, tables).</label></li>
-      <li><input type="checkbox" id="p6-3"><label for="p6-3"> Selecte Extraction mode (full or incremental).</label></li>
-      <li><input type="checkbox" id="p6-4"><label for="p6-4"> Define Watermark column for incremental loads.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage7" class="section p7">
-    <div class="section-header"><div class="section-number">7</div><div class="section-title">Load Configuration</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p7-bar"></div></div><span class="pct" id="p7-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p7-1"><label for="p7-1"> Confirm Target platform.</label></li>
-      <li><input type="checkbox" id="p7-2"><label for="p7-2"> Configure Raw landing schema.</label></li>
-      <li><input type="checkbox" id="p7-3"><label for="p7-3">Set Write mode correctly for raw (append for ELT raw layer).</label></li>
-      <li><input type="checkbox" id="p7-4"><label for="p7-4">Confirm Raw-history retention approach.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage8" class="section p8">
-    <div class="section-header"><div class="section-number">8</div><div class="section-title">Transform Configuration (dbt)</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p8-bar"></div></div><span class="pct" id="p8-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p8-1"><label for="p8-1"> Configure project path and target environment.</label></li>
-      <li><input type="checkbox" id="p8-2"><label for="p8-2"> Select Model layers (staging, intermediate, marts).</label></li>
-      <li><input type="checkbox" id="p8-3"><label for="p8-3"> Validate dbt project structure. (models/tests/macros/seeds/project file).</label></li>
-      <li><input type="checkbox" id="p8-4"><label for="p8-4"> Define naming standards for stg_*, int_*, dim_*, fct_*.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage9" class="section p9">
-    <div class="section-header"><div class="section-number">9</div><div class="section-title">Alerting & Notifications</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p9-bar"></div></div><span class="pct" id="p9-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p9-1"><label for="p9-1">Slack webhook configured (if used).</label></li>
-      <li><input type="checkbox" id="p9-2"><label for="p9-2">On-call email recipients configured.</label></li>
-      <li><input type="checkbox" id="p9-3"><label for="p9-3">Notification events defined (failure, sla_breach).</label></li>
-    </ul>
-  </div>
-
-  <div id="stage10" class="section p10">
-    <div class="section-header"><div class="section-number">10</div><div class="section-title">Execution Checklist</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p10-bar"></div></div><span class="pct" id="p10-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p10-1"><label for="p10-1">Full pipeline run validated.</label></li>
-      <li><input type="checkbox" id="p10-2"><label for="p10-2">Extract-load stage-only run validated.</label></li>
-      <li><input type="checkbox" id="p10-3"><label for="p10-3">Transform stage-only run validated.</label></li>
-      <li><input type="checkbox" id="p10-4"><label for="p10-4">Date backfill execution validated.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage11" class="section p11">
-    <div class="section-header"><div class="section-number">11</div><div class="section-title">dbt Run & Data Quality</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p11-bar"></div></div><span class="pct" id="p11-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p11-1"><label for="p11-1">dbt run (all models) completes.</label></li>
-      <li><input type="checkbox" id="p11-2"><label for="p11-2">Layer-level model runs (staging, marts) complete.</label></li>
-      <li><input type="checkbox" id="p11-3"><label for="p11-3">Critical model run(s) complete (example: fct_orders).</label></li>
-      <li><input type="checkbox" id="p11-4"><label for="p11-4">Source-scoped run(s) complete (example: source:transactions_db+).</label></li>
-      <li><input type="checkbox" id="p11-5"><label for="p11-5">dbt test passes for all required layers.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage12" class="section p12">
-    <div class="section-header"><div class="section-number">12</div><div class="section-title">Orchestration Operations</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p12-bar"></div></div><span class="pct" id="p12-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p12-1"><label for="p12-1">Airflow DAG exists (example: main_elt_pipeline).</label></li>
-      <li><input type="checkbox" id="p12-2"><label for="p12-2">Manual trigger tested.</label></li>
-      <li><input type="checkbox" id="p12-3"><label for="p12-3">Scheduled execution verified.</label></li>
-      <li><input type="checkbox" id="p12-4"><label for="p12-4">Run logs and task states reviewed after execution.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage13" class="section p13">
-    <div class="section-header"><div class="section-number">13</div><div class="section-title">Monitoring, Reliability & Governance</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p13-bar"></div></div><span class="pct" id="p13-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p13-1"><label for="p13-1">Enable Logging and alerting.</label></li>
-      <li><input type="checkbox" id="p13-2"><label for="p13-2">Validated retry and timeout behavior.</label></li>
-      <li><input type="checkbox" id="p13-4"><label for="p13-4">Secrets and credentials are secured (no plaintext in repo).</label></li>
-      <li><input type="checkbox" id="p13-5"><label for="p13-5">Access controls follow least-privilege principle.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage14" class="section p14">
-    <div class="section-header"><div class="section-number">14</div><div class="section-title">Documentation & Handover</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p14-bar"></div></div><span class="pct" id="p14-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p14-1"><label for="p14-1">Document Runbook for normal operations.</label></li>
-      <li><input type="checkbox" id="p14-2"><label for="p14-2">Document failure/recovery steps.</label></li>
-      <li><input type="checkbox" id="p14-4"><label for="p14-4">Document last update date in project docs.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage15" class="section p15">
-    <div class="section-header"><div class="section-number">✓</div><div class="section-title">Definition of Done (Project Level)</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p15-bar"></div></div><span class="pct" id="p15-pct">0/0</span></div></div>
-    <ul class="checklist">
-      <li><input type="checkbox" id="p15-1"><label for="p15-1">Pipeline runs end-to-end on schedule.</label></li>
-      <li><input type="checkbox" id="p15-2"><label for="p15-2">Data lands in raw and transforms to defined layers successfully.</label></li>
-      <li><input type="checkbox" id="p15-3"><label for="p15-3">Data quality tests pass for critical models.</label></li>
-    </ul>
-  </div>
-
-  <div id="stage16" class="section p16">
-    <div class="section-header"><div class="section-number">16</div><div class="section-title">ETL Option Sections</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p16-bar"></div></div><span class="pct" id="p16-pct">0/0</span></div></div>
-
-    <div class="subsection">
-      <h3>Extract type</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-1"><label for="p16-1">Full extract</label></li>
-        <li><input type="checkbox" id="p16-2"><label for="p16-2">Incremental extract</label></li>
-        <li><input type="checkbox" id="p16-3"><label for="p16-3">Change Data Capture (CDC)</label></li>
-        <li><input type="checkbox" id="p16-4"><label for="p16-4">Snapshot extract</label></li>
-      </ul>
+  <!-- ══════════════════════════════════════════════
+       BRONZE — SOURCE
+  ═══════════════════════════════════════════════ -->
+  <div class="section bronze">
+    <div class="section-header">
+      <span class="badge">Bronze</span>
+      Source
+      <span class="sub">— Data source configuration</span>
     </div>
+    <div class="section-body">
 
-    <div class="subsection">
-      <h3>Extract method</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-5"><label for="p16-5">Batch</label></li>
-        <li><input type="checkbox" id="p16-6"><label for="p16-6">Streaming</label></li>
-        <li><input type="checkbox" id="p16-7"><label for="p16-7">API pull</label></li>
-        <li><input type="checkbox" id="p16-8"><label for="p16-8">File ingestion</label></li>
-        <li><input type="checkbox" id="p16-9"><label for="p16-9">Database query extraction</label></li>
-      </ul>
-    </div>
+      <div class="field">
+        <label>Source type(s)<span class="req">*</span></label>
+        <div class="checkbox-group" id="source-types">
+          <label><input type="checkbox" name="source_type" value="CSV / flat files" /> CSV / flat files</label>
+          <label><input type="checkbox" name="source_type" value="REST API" /> REST API</label>
+          <label><input type="checkbox" name="source_type" value="PostgreSQL" /> PostgreSQL</label>
+          <label><input type="checkbox" name="source_type" value="MySQL" /> MySQL</label>
+          <label><input type="checkbox" name="source_type" value="S3 / cloud storage" /> S3 / cloud storage</label>
+          <label><input type="checkbox" name="source_type" value="Kafka / streaming" /> Kafka / streaming</label>
+          <label><input type="checkbox" name="source_type" value="Other" /> Other</label>
+        </div>
+      </div>
 
-    <div class="subsection">
-      <h3>Extract techniques</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-10"><label for="p16-10">Watermarking</label></li>
-        <li><input type="checkbox" id="p16-11"><label for="p16-11">Log-based CDC</label></li>
-        <li><input type="checkbox" id="p16-12"><label for="p16-12">Trigger-based CDC</label></li>
-        <li><input type="checkbox" id="p16-13"><label for="p16-13">Pagination</label></li>
-        <li><input type="checkbox" id="p16-14"><label for="p16-14">Parallel extraction</label></li>
-      </ul>
-    </div>
+      <div class="field">
+        <label for="source_desc">Source description<span class="req">*</span>
+          <span class="hint">e.g. Daily CSV export of sales transactions from our ERP, ~50k rows/day</span>
+        </label>
+        <textarea id="source_desc" name="source_desc" rows="2" placeholder="Describe your source data…"></textarea>
+      </div>
 
-    <div class="subsection">
-      <h3>Load processing types</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-15"><label for="p16-15">Append</label></li>
-        <li><input type="checkbox" id="p16-16"><label for="p16-16">Upsert</label></li>
-        <li><input type="checkbox" id="p16-17"><label for="p16-17">Overwrite</label></li>
-        <li><input type="checkbox" id="p16-18"><label for="p16-18">Merge</label></li>
-        <li><input type="checkbox" id="p16-19"><label for="p16-19">Micro-batch</label></li>
-      </ul>
-    </div>
+      <div class="row">
+        <div class="field">
+          <label for="source_volume">Estimated volume per load
+            <span class="hint">e.g. 50,000 rows / 200 MB</span>
+          </label>
+          <input type="text" id="source_volume" name="source_volume" placeholder="rows / MB" />
+        </div>
+        <div class="field">
+          <label for="load_freq">Load frequency</label>
+          <select id="load_freq" name="load_freq">
+            <option value="">Select…</option>
+            <option>Real-time / streaming</option>
+            <option>Hourly</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+            <option>On-demand / manual</option>
+          </select>
+        </div>
+      </div>
 
-    <div class="subsection">
-      <h3>Load methods</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-20"><label for="p16-20">Bulk load</label></li>
-        <li><input type="checkbox" id="p16-21"><label for="p16-21">INSERT statements</label></li>
-        <li><input type="checkbox" id="p16-22"><label for="p16-22">COPY command</label></li>
-        <li><input type="checkbox" id="p16-23"><label for="p16-23">MERGE statement</label></li>
-        <li><input type="checkbox" id="p16-24"><label for="p16-24">Streaming sink</label></li>
-      </ul>
-    </div>
+      <div class="field">
+        <label for="key_fields">Key fields / schema
+          <span class="hint">e.g. order_id (int), customer_id (int), amount (decimal), created_at (timestamp)</span>
+        </label>
+        <textarea id="key_fields" name="key_fields" rows="2" placeholder="field_name (type), …"></textarea>
+      </div>
 
-    <div class="subsection">
-      <h3>SCD options</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-25"><label for="p16-25">SCD Type 0</label></li>
-        <li><input type="checkbox" id="p16-26"><label for="p16-26">SCD Type 1</label></li>
-        <li><input type="checkbox" id="p16-27"><label for="p16-27">SCD Type 2</label></li>
-        <li><input type="checkbox" id="p16-28"><label for="p16-28">SCD Type 3</label></li>
-        <li><input type="checkbox" id="p16-29"><label for="p16-29">SCD Type 4</label></li>
-        <li><input type="checkbox" id="p16-30"><label for="p16-30">SCD Type 6</label></li>
-      </ul>
-    </div>
+      <div class="field">
+        <label for="incremental_key">Incremental load key
+          <span class="hint">e.g. updated_at, created_date, sequence_id — leave blank for full-load</span>
+        </label>
+        <input type="text" id="incremental_key" name="incremental_key" placeholder="watermark column (optional)" />
+      </div>
 
-    <div class="subsection">
-      <h3>Data transformation options</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-31"><label for="p16-31">Standardization</label></li>
-        <li><input type="checkbox" id="p16-32"><label for="p16-32">Aggregation</label></li>
-        <li><input type="checkbox" id="p16-33"><label for="p16-33">Join and enrichment</label></li>
-        <li><input type="checkbox" id="p16-34"><label for="p16-34">Filtering</label></li>
-        <li><input type="checkbox" id="p16-35"><label for="p16-35">Mapping</label></li>
-        <li><input type="checkbox" id="p16-36"><label for="p16-36">Derivation / calculated fields</label></li>
-        <li><input type="checkbox" id="p16-37"><label for="p16-37">Normalization</label></li>
-      </ul>
-    </div>
-
-    <div class="subsection">
-      <h3>Data cleansing options</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p16-38"><label for="p16-38">Deduplication</label></li>
-        <li><input type="checkbox" id="p16-39"><label for="p16-39">Null handling</label></li>
-        <li><input type="checkbox" id="p16-40"><label for="p16-40">Type casting</label></li>
-        <li><input type="checkbox" id="p16-41"><label for="p16-41">Format correction</label></li>
-        <li><input type="checkbox" id="p16-42"><label for="p16-42">Outlier treatment</label></li>
-        <li><input type="checkbox" id="p16-43"><label for="p16-43">Validation and rule checks</label></li>
-      </ul>
     </div>
   </div>
 
-  <div id="stage17" class="section p17">
-    <div class="section-header"><div class="section-number">17</div><div class="section-title">Medallion Architecture Customization</div><div class="section-progress"><div class="bar-wrap"><div class="bar-fill" id="p17-bar"></div></div><span class="pct" id="p17-pct">0/0</span></div></div>
-
-    <div class="subsection">
-      <h3>Bronze Layer (Raw / Landing)</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p17-1"><label for="p17-1">Configure Bronze schema/database name.</label></li>
-        <li><input type="checkbox" id="p17-2"><label for="p17-2">Define raw table naming pattern.</label></li>
-        <li><input type="checkbox" id="p17-3"><label for="p17-3">Define ingestion metadata column (_ingested_at, _source, _batch_id).</label></li>
-        <li><input type="checkbox" id="p17-4"><label for="p17-4">Set retention and archival policy for raw data.</label></li>
-      </ul>
+  <!-- ══════════════════════════════════════════════
+       BRONZE — INGESTION
+  ═══════════════════════════════════════════════ -->
+  <div class="section bronze">
+    <div class="section-header">
+      <span class="badge">Bronze</span>
+      Ingestion
+      <span class="sub">— Raw ingestion requirements</span>
     </div>
+    <div class="section-body">
 
-    <div class="subsection">
-      <h3>Silver Layer (Standardized / Cleaned)</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p17-5"><label for="p17-5">Configure Silver schema/database name.</label></li>
-        <li><input type="checkbox" id="p17-6"><label for="p17-6">Select data cleansing rules (dedup, null handling, type casting).</label></li>
-        <li><input type="checkbox" id="p17-7"><label for="p17-7">Define conformed keys and surrogate key strategy.</label></li>
-        <li><input type="checkbox" id="p17-8"><label for="p17-8">Configure incremental merge/upsert behavior.</label></li>
-      </ul>
+      <div class="row">
+        <div class="field">
+          <label for="bronze_table">Bronze table name<span class="req">*</span>
+            <span class="hint">e.g. sales_orders</span>
+          </label>
+          <input type="text" id="bronze_table" name="bronze_table" placeholder="table_name" required />
+        </div>
+        <div class="field">
+          <label for="dedup_strategy">Deduplication strategy</label>
+          <select id="dedup_strategy" name="dedup_strategy">
+            <option value="">Select…</option>
+            <option>None — accept duplicates</option>
+            <option>Deduplicate on ingest</option>
+            <option>Post-ingest dedupe step</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="biz_key">Natural / business key columns
+          <span class="hint">e.g. order_id  OR  customer_id + order_date</span>
+        </label>
+        <input type="text" id="biz_key" name="biz_key" placeholder="column(s) that uniquely identify a row" />
+      </div>
+
+      <div class="field">
+        <label for="bronze_notes">Additional bronze requirements
+          <span class="hint">e.g. Must retain original file path, need error quarantine table…</span>
+        </label>
+        <textarea id="bronze_notes" name="bronze_notes" rows="2" placeholder="Any other raw-layer constraints…"></textarea>
+      </div>
+
     </div>
+  </div>
 
-    <div class="subsection">
-      <h3>Gold Layer (Business / Consumption)</h3>
-      <ul class="checklist">
-        <li><input type="checkbox" id="p17-9"><label for="p17-9">Configure Gold schema/database name.</label></li>
-        <li><input type="checkbox" id="p17-10"><label for="p17-10">Select business model pattern (star/snowflake/wide table).</label></li>
-        <li><input type="checkbox" id="p17-12"><label for="p17-12">Configure serving strategy (tables/views/materialized views).</label></li>
-      </ul>
+  <!-- ══════════════════════════════════════════════
+       SILVER — CLEANING
+  ═══════════════════════════════════════════════ -->
+  <div class="section silver">
+    <div class="section-header">
+      <span class="badge">Silver</span>
+      Cleaning
+      <span class="sub">— Transformation &amp; validation rules</span>
     </div>
+    <div class="section-body">
 
-    
+      <div class="field">
+        <label>Data quality checks required</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="dq_check" value="Null checks" /> Null checks</label>
+          <label><input type="checkbox" name="dq_check" value="Type casting" /> Type casting</label>
+          <label><input type="checkbox" name="dq_check" value="Range / value validation" /> Range / value validation</label>
+          <label><input type="checkbox" name="dq_check" value="Regex / format" /> Regex / format</label>
+          <label><input type="checkbox" name="dq_check" value="Referential integrity" /> Referential integrity</label>
+          <label><input type="checkbox" name="dq_check" value="Deduplication" /> Deduplication</label>
+        </div>
+      </div>
 
-  <script>
-    const SECTIONS = [
-      { id: 'p1', prefix: 'p1-', count: 5 },
-      { id: 'p2', prefix: 'p2-', count: 7 },
-      { id: 'p3', prefix: 'p3-', count: 4 },
-      { id: 'p4', prefix: 'p4-', count: 3 },
-      { id: 'p5', prefix: 'p5-', count: 5 },
-      { id: 'p6', prefix: 'p6-', count: 4 },
-      { id: 'p7', prefix: 'p7-', count: 4 },
-      { id: 'p8', prefix: 'p8-', count: 4 },
-      { id: 'p9', prefix: 'p9-', count: 3 },
-      { id: 'p10', prefix: 'p10-', count: 4 },
-      { id: 'p11', prefix: 'p11-', count: 5 },
-      { id: 'p12', prefix: 'p12-', count: 4 },
-      { id: 'p13', prefix: 'p13-', count: 5 },
-      { id: 'p14', prefix: 'p14-', count: 4 },
-      { id: 'p15', prefix: 'p15-', count: 5 },
-      { id: 'p16', prefix: 'p16-', count: 43 },
-      { id: 'p17', prefix: 'p17-', count: 16 }
-    ];
+      <div class="field">
+        <label for="transformations">Transformations needed
+          <span class="hint">e.g. Normalise country codes to ISO 3166, parse amount from string to decimal…</span>
+        </label>
+        <textarea id="transformations" name="transformations" rows="3" placeholder="Describe each transformation…"></textarea>
+      </div>
 
-    const RECS = {
-      'p1-1': 'ELT for warehouse-native transforms|ETL for pre-load transforms|Hybrid pattern|Documented in architecture decision record',
-      'p1-2': 'PostgreSQL database|REST API|CSV file drop|S3 bucket|Streaming source',
-      'p1-3': 'Airflow + Python + dbt|Prefect + SQLAlchemy + dbt|Fivetran + dbt + Grafana|Custom Python orchestration',
-      'p1-4': 'raw / staging / intermediate / marts|bronze / silver / gold|landing / conformed / presentation|Ownership by Data Engineering',
-      'p1-5': 'Snowflake|BigQuery|Redshift|Databricks Delta Lake|PostgreSQL warehouse',
+      <div class="row">
+        <div class="field">
+          <label for="silver_table">Silver table name<span class="req">*</span>
+            <span class="hint">e.g. sales_orders_clean</span>
+          </label>
+          <input type="text" id="silver_table" name="silver_table" placeholder="table_name_clean" required />
+        </div>
+        <div class="field">
+          <label for="bad_row">Bad-row handling</label>
+          <select id="bad_row" name="bad_row">
+            <option value="">Select…</option>
+            <option>Reject &amp; log</option>
+            <option>Quarantine table</option>
+            <option>Coerce &amp; flag</option>
+            <option>Drop silently</option>
+          </select>
+        </div>
+      </div>
 
-      'p2-1': 'Python 3.9|Python 3.10|Python 3.11|Managed runtime already available',
-      'p2-2': 'Docker Desktop installed|Docker Engine + Compose plugin|Remote Docker host|Not required for this project',
-      'p2-3': 'dbt-snowflake|dbt-bigquery|dbt-redshift|dbt-postgres|dbt-databricks',
-      'p2-4': 'Credentials in vault|Service account ready|Local .env available|SSO access approved',
-      'p2-5': 'GitHub repo cloned|GitLab repo cloned|Template project initialized|Workspace opened in VS Code',
-      'p2-6': 'venv created|Conda environment active|Poetry environment active|Shared runtime used',
-      'p2-7': 'pip install -r requirements.txt|poetry install|pipenv install|Docker image dependencies built',
+      <div class="field">
+        <label for="scd">SCD / history tracking needed?</label>
+        <select id="scd" name="scd">
+          <option value="">Select…</option>
+          <option>No — latest value only</option>
+          <option>SCD Type 1 — overwrite</option>
+          <option>SCD Type 2 — full history rows</option>
+          <option>SCD Type 4 — separate history table</option>
+        </select>
+      </div>
 
-      'p3-1': 'profiles.yml created locally|profiles.yml shared via secure template|Using environment variables|Using separate dev/prod outputs',
-      'p3-2': 'dev + prod outputs configured|dev only for now|Prod credentials pending|Threads set per environment',
-      'p3-3': 'dbt debug successful|Connection successful|Profile valid|Warehouse access verified',
-      'p3-4': 'dbt deps successful|packages.yml resolved|No external packages needed|Dependency lock recorded',
+    </div>
+  </div>
 
-      'p4-1': 'docker-compose up -d|docker compose up -d|Services started via platform tooling|Managed services already running',
-      'p4-2': 'PostgreSQL healthy|Redis healthy|Airflow webserver healthy|Scheduler healthy',
-      'p4-3': 'Airflow UI reachable on localhost:8080|Airflow reachable via internal URL|SSO-protected Airflow available|Not using Airflow UI',
+  <!-- ══════════════════════════════════════════════
+       GOLD — SERVING
+  ═══════════════════════════════════════════════ -->
+  <div class="section gold">
+    <div class="section-header">
+      <span class="badge">Gold</span>
+      Serving
+      <span class="sub">— Business logic &amp; aggregations</span>
+    </div>
+    <div class="section-body">
 
-      'p5-1': '.env in project root|Secrets injected by CI/CD|Using platform secret manager|Using local dev config only',
-      'p5-2': 'Host/port/db/user/password set|Using read-only source role|Using source connection string|Using secret references',
-      'p5-3': 'Snowflake account/schema/role set|BigQuery project/dataset set|Redshift cluster/schema set|Warehouse size configured',
-      'p5-4': 'production / 50000 / 3 / INFO|development / 10000 / 1 / DEBUG|staging / 25000 / 2 / INFO|Values set in CI vars',
-      'p5-5': 'config.yaml updated|Environment-specific YAML files used|Config stored in repo|Config templated from sample',
+      <div class="field">
+        <label for="biz_question">What business question should the gold layer answer?<span class="req">*</span>
+          <span class="hint">e.g. Daily revenue per product category, monthly customer cohort retention…</span>
+        </label>
+        <textarea id="biz_question" name="biz_question" rows="2" placeholder="Describe the key business question…" required></textarea>
+      </div>
 
-      'p6-1': 'Daily 2 AM UTC schedule|Hourly schedule|Manual trigger only|Failure notifications enabled',
-      'p6-2': 'transactions_db / postgresql / public / orders|API source + endpoints list|S3 source + file patterns|Multiple domains documented',
-      'p6-3': 'Incremental by updated_at|Full reload|CDC-based extraction|Backfill mode supported',
-      'p6-4': 'updated_at watermark|created_at watermark|event_timestamp watermark|CDC LSN / offset tracking',
+      <div class="field">
+        <label for="gold_tables">Gold table(s) / views needed
+          <span class="hint">e.g. daily_revenue_by_category, customer_ltv_monthly</span>
+        </label>
+        <textarea id="gold_tables" name="gold_tables" rows="2" placeholder="table or view names…"></textarea>
+      </div>
 
-      'p7-1': 'Snowflake target|BigQuery target|Redshift target|Delta Lake target|PostgreSQL target',
-      'p7-2': 'raw schema|bronze schema|landing schema|ingest schema',
-      'p7-3': 'append mode|copy into raw tables|batch append|streaming append',
-      'p7-4': 'Indefinite retention|90-day hot + archive|7-year compliance retention|Partitioned archival policy',
+      <div class="field">
+        <label for="joins">Joins / lookups required
+          <span class="hint">e.g. Join orders to customers on customer_id, enrich with product dimension table…</span>
+        </label>
+        <textarea id="joins" name="joins" rows="2" placeholder="Describe joins and dimension lookups…"></textarea>
+      </div>
 
-      'p8-1': 'dbt project in repo|Separate dbt project path|Monorepo with shared models|Cloud-hosted dbt project',
-      'p8-2': 'staging + intermediate + marts|staging only first|marts prioritized|Custom model subsets',
-      'p8-3': 'models/tests/macros/seeds checked|dbt_project.yml validated|packages.yml present|Project docs generated',
-      'p8-4': 'stg_, int_, dim_, fct_|raw_, stg_, mart_|snake_case enforced|Naming lint rules defined',
+      <div class="field">
+        <label for="aggregations">Aggregation dimensions &amp; metrics
+          <span class="hint">e.g. GROUP BY region, product_category, date — SUM(revenue), COUNT(orders)</span>
+        </label>
+        <textarea id="aggregations" name="aggregations" rows="2" placeholder="GROUP BY … — metrics…"></textarea>
+      </div>
 
-      'p9-1': 'Slack webhook configured|Slack not used|Teams webhook used|PagerDuty integrated',
-      'p9-2': 'oncall@company.com|data-team distro|incident alias configured|No email alerts needed',
-      'p9-3': 'failure + sla_breach|failure only|failure + retry_exhausted|Quality threshold breach alerts',
+      <div class="field">
+        <label>Downstream consumers</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="consumer" value="BI tool" /> BI tool</label>
+          <label><input type="checkbox" name="consumer" value="App / API" /> App / API</label>
+          <label><input type="checkbox" name="consumer" value="Data science / ML" /> Data science / ML</label>
+          <label><input type="checkbox" name="consumer" value="Scheduled reports" /> Scheduled reports</label>
+          <label><input type="checkbox" name="consumer" value="Other" /> Other</label>
+        </div>
+      </div>
 
-      'p10-1': 'End-to-end run successful|Validated in dev|Validated in staging|Awaiting production run',
-      'p10-2': 'Extract-load only passed|Raw ingestion validated|Landing tables checked|Connector smoke test done',
-      'p10-3': 'dbt transform run passed|Transformation SQL validated|Intermediate models built|Marts refreshed',
-      'p10-4': 'Monthly backfill tested|Date-range backfill passed|Historical reload validated|Backfill pending',
+    </div>
+  </div>
 
-      'p11-1': 'dbt run successful|Full refresh run successful|Selective run successful|Run pending approval',
-      'p11-2': 'staging passed|marts passed|intermediate passed|All layer subsets validated',
-      'p11-3': 'fct_orders passed|dim_customer passed|Revenue mart passed|Critical KPI models validated',
-      'p11-4': 'source:transactions_db+ passed|Domain-scoped selection passed|Downstream dependency run passed|Pending source validation',
-      'p11-5': 'dbt test passed|Generic tests passed|Singular tests passed|Known failures documented',
+  <!-- ══════════════════════════════════════════════
+       INFRASTRUCTURE
+  ═══════════════════════════════════════════════ -->
+  <div class="section infra">
+    <div class="section-header">
+      <span class="badge">Infra</span>
+      Infrastructure
+      <span class="sub">— PostgreSQL &amp; environment setup</span>
+    </div>
+    <div class="section-body">
 
-      'p12-1': 'main_elt_pipeline exists|DAG deployed to Airflow|Workflow registered in orchestrator|Job configured in Prefect/Dagster',
-      'p12-2': 'Manual trigger successful|Manual trigger tested in dev|Manual trigger tested in staging|Pending ops validation',
-      'p12-3': 'Cron schedule verified|SLA schedule verified|Timezone confirmed|Scheduler health checked',
-      'p12-4': 'Logs reviewed|Task retries reviewed|Task durations reviewed|Failure notifications verified',
+      <div class="row">
+        <div class="field">
+          <label for="pg_version">PostgreSQL version
+            <span class="hint">e.g. 15, 16</span>
+          </label>
+          <input type="text" id="pg_version" name="pg_version" placeholder="e.g. 16" />
+        </div>
+        <div class="field">
+          <label for="environment">Environment</label>
+          <select id="environment" name="environment">
+            <option value="">Select…</option>
+            <option>Dev</option>
+            <option>Staging</option>
+            <option>Prod</option>
+            <option>Dev + Staging + Prod</option>
+          </select>
+        </div>
+      </div>
 
-      'p13-1': 'Structured logging enabled|Slack alerts active|PagerDuty integrated|Dashboard monitoring active',
-      'p13-2': 'Retries validated|Timeouts configured|Backoff verified|Failure escalation tested',
-      'p13-3': 'SLA documented|SLO documented|DQ thresholds defined|Consumer expectations mapped',
-      'p13-4': 'Secrets in vault|No secrets committed|.env ignored in git|Service principals rotated',
-      'p13-5': 'Read-only source access|Least-privilege warehouse roles|RBAC reviewed|Access approved by owner',
+      <div class="field">
+        <label for="concurrency">Connection pool / concurrency expectations
+          <span class="hint">e.g. Single-threaded daily job, or 5 parallel workers</span>
+        </label>
+        <input type="text" id="concurrency" name="concurrency" placeholder="describe expected concurrency…" />
+      </div>
 
-      'p14-1': 'Runbook in README|Runbook in Confluence|Ops playbook in docs folder|Airflow runbook linked',
-      'p14-2': 'Recovery steps documented|Rollback plan documented|Backfill procedure documented|Incident steps defined',
-      'p14-3': 'Primary owner assigned|On-call rota linked|Data steward documented|Escalation path defined',
-      'p14-4': 'Updated March 2026|Date tracked in changelog|Doc control field added|Review cadence defined',
+      <div class="row">
+        <div class="field">
+          <label for="orchestration">Orchestration / scheduler</label>
+          <select id="orchestration" name="orchestration">
+            <option value="">Select…</option>
+            <option>Cron</option>
+            <option>Apache Airflow</option>
+            <option>Prefect</option>
+            <option>dbt Cloud</option>
+            <option>Luigi</option>
+            <option>Manual / ad-hoc</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="py_libs">Python libraries already in use
+            <span class="hint">e.g. pandas, SQLAlchemy, psycopg2, pydantic</span>
+          </label>
+          <input type="text" id="py_libs" name="py_libs" placeholder="comma-separated" />
+        </div>
+      </div>
 
-      'p15-1': 'Daily schedule met|Hourly schedule met|Manual run successful|Production-ready after approval',
-      'p15-2': 'raw to marts successful|bronze to gold successful|Landing to curated successful|Validated with sample and full load',
-      'p15-3': 'Critical dbt tests passed|DQ suite passed|Exceptions documented|Thresholds met',
-      'p15-4': 'Slack alerts tested|Email alerts tested|PagerDuty tested|SLA breach alert tested',
-      'p15-5': 'Runbook used successfully|Ops walkthrough completed|Knowledge transfer done|Support ownership accepted'
-    };
+    </div>
+  </div>
 
-    function getCheckboxes(prefix, count) {
-      const boxes = [];
-      for (let i = 1; i <= count; i++) {
-        const el = document.getElementById(prefix + i);
-        if (el) boxes.push(el);
-      }
-      return boxes;
+  <!-- ══════════════════════════════════════════════
+       OPERATIONS
+  ═══════════════════════════════════════════════ -->
+  <div class="section ops">
+    <div class="section-header">
+      <span class="badge">Ops</span>
+      Operations
+      <span class="sub">— Observability, alerting &amp; recovery</span>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <label>Required operational features</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="ops_feature" value="Structured logging" /> Structured logging</label>
+          <label><input type="checkbox" name="ops_feature" value="Row-count reconciliation" /> Row-count reconciliation</label>
+          <label><input type="checkbox" name="ops_feature" value="Audit table" /> Audit table</label>
+          <label><input type="checkbox" name="ops_feature" value="Failure alerts" /> Failure alerts</label>
+          <label><input type="checkbox" name="ops_feature" value="Retry with backoff" /> Retry with backoff</label>
+          <label><input type="checkbox" name="ops_feature" value="Idempotent re-runs" /> Idempotent re-runs</label>
+          <label><input type="checkbox" name="ops_feature" value="Backfill support" /> Backfill support</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sla">SLA / latency requirement
+          <span class="hint">e.g. Gold data must be available by 6 AM UTC each day</span>
+        </label>
+        <input type="text" id="sla" name="sla" placeholder="e.g. Available by 06:00 UTC daily" />
+      </div>
+
+      <div class="field">
+        <label for="other_notes">Anything else to capture?
+          <span class="hint">Security constraints, compliance requirements, quirks of the source data…</span>
+        </label>
+        <textarea id="other_notes" name="other_notes" rows="3" placeholder="Free-form notes…"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       ACTIONS
+  ═══════════════════════════════════════════════ -->
+  <div class="btn-row">
+    <button type="button" id="btn-clear">Clear</button>
+    <button type="button" id="btn-copy">Copy summary</button>
+  </div>
+
+</form>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+  // ── Clear ──────────────────────────────────────
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    document.getElementById('intake-form').reset();
+  });
+
+  // ── Copy summary ───────────────────────────────
+  document.getElementById('btn-copy').addEventListener('click', () => {
+    const form = document.getElementById('intake-form');
+    const lines = [];
+
+    lines.push('ETL PIPELINE INTAKE SUMMARY');
+    lines.push('Generated: ' + new Date().toISOString());
+    lines.push('');
+
+    // Helper — collect checked boxes by name
+    function checkedValues(name) {
+      return [...form.querySelectorAll(`input[name="${name}"]:checked`)]
+        .map(el => el.value).join(', ') || '—';
     }
 
-    function syncCheckedClasses() {
-      document.querySelectorAll('.checklist li').forEach(li => {
-        const cb = li.querySelector('input[type="checkbox"]');
-        li.classList.toggle('is-checked', cb && cb.checked);
-      });
+    // Helper — single field value
+    function val(id) {
+      const el = document.getElementById(id);
+      return el && el.value.trim() ? el.value.trim() : '—';
     }
 
-    function updateProgress() {
-      let totalChecked = 0, totalAll = 0;
+    lines.push('═══ BRONZE — SOURCE ═══');
+    lines.push('Source type(s):         ' + checkedValues('source_type'));
+    lines.push('Source description:     ' + val('source_desc'));
+    lines.push('Volume per load:        ' + val('source_volume'));
+    lines.push('Load frequency:         ' + val('load_freq'));
+    lines.push('Key fields / schema:    ' + val('key_fields'));
+    lines.push('Incremental load key:   ' + val('incremental_key'));
+    lines.push('');
 
-      SECTIONS.forEach(({ id, prefix, count }) => {
-        const boxes = getCheckboxes(prefix, count);
-        const checked = boxes.filter(b => b.checked).length;
-        const all = boxes.length;
-        const pct = all ? Math.round((checked / all) * 100) : 0;
+    lines.push('═══ BRONZE — INGESTION ═══');
+    lines.push('Bronze table name:      ' + val('bronze_table'));
+    lines.push('Dedup strategy:         ' + val('dedup_strategy'));
+    lines.push('Business key columns:   ' + val('biz_key'));
+    lines.push('Additional notes:       ' + val('bronze_notes'));
+    lines.push('');
 
-        document.getElementById(id + '-bar').style.width = pct + '%';
-        document.getElementById(id + '-pct').textContent = checked + '/' + all;
+    lines.push('═══ SILVER — CLEANING ═══');
+    lines.push('DQ checks:              ' + checkedValues('dq_check'));
+    lines.push('Transformations:        ' + val('transformations'));
+    lines.push('Silver table name:      ' + val('silver_table'));
+    lines.push('Bad-row handling:       ' + val('bad_row'));
+    lines.push('SCD / history:          ' + val('scd'));
+    lines.push('');
 
-        totalChecked += checked;
-        totalAll += all;
-      });
+    lines.push('═══ GOLD — SERVING ═══');
+    lines.push('Business question:      ' + val('biz_question'));
+    lines.push('Gold tables / views:    ' + val('gold_tables'));
+    lines.push('Joins / lookups:        ' + val('joins'));
+    lines.push('Aggregations:           ' + val('aggregations'));
+    lines.push('Downstream consumers:   ' + checkedValues('consumer'));
+    lines.push('');
 
-      const overallPct = totalAll ? Math.round((totalChecked / totalAll) * 100) : 0;
-      document.getElementById('overall-bar').style.width = overallPct + '%';
-      document.getElementById('overall-pct').textContent = totalChecked + ' / ' + totalAll + ' (' + overallPct + '%)';
-    }
+    lines.push('═══ INFRASTRUCTURE ═══');
+    lines.push('PostgreSQL version:     ' + val('pg_version'));
+    lines.push('Environment:            ' + val('environment'));
+    lines.push('Concurrency:            ' + val('concurrency'));
+    lines.push('Orchestration:          ' + val('orchestration'));
+    lines.push('Python libraries:       ' + val('py_libs'));
+    lines.push('');
 
-    function saveState() {
-      SECTIONS.forEach(({ prefix, count }) => {
-        getCheckboxes(prefix, count).forEach(cb => localStorage.setItem(cb.id, cb.checked));
-      });
-    }
+    lines.push('═══ OPERATIONS ═══');
+    lines.push('Operational features:   ' + checkedValues('ops_feature'));
+    lines.push('SLA / latency:          ' + val('sla'));
+    lines.push('Additional notes:       ' + val('other_notes'));
 
-    function loadState() {
-      SECTIONS.forEach(({ prefix, count }) => {
-        getCheckboxes(prefix, count).forEach(cb => {
-          const saved = localStorage.getItem(cb.id);
-          if (saved === 'true') cb.checked = true;
-        });
-      });
-    }
-
-    function resetAll() {
-      if (!confirm('Reset all checkboxes and notes?')) return;
-      SECTIONS.forEach(({ prefix, count }) => {
-        getCheckboxes(prefix, count).forEach(cb => {
-          cb.checked = false;
-          localStorage.removeItem(cb.id);
-        });
-      });
-      document.querySelectorAll('.spec-input').forEach(inp => {
-        inp.value = '';
-        localStorage.removeItem(inp.id);
-      });
-      updateProgress();
-      syncCheckedClasses();
-    }
-
-    function toggleFilter() {
-      const btn = document.getElementById('btn-filter');
-      const on = document.body.classList.toggle('filter-selected');
-      btn.classList.toggle('active', on);
-      btn.textContent = on ? 'Show All' : 'Show Selected Only';
-      if (on) syncCheckedClasses();
-    }
-
-    window.addEventListener('beforeprint', () => {
-      document.querySelectorAll('.checklist li').forEach(li => {
-        const cb = li.querySelector('input[type="checkbox"]');
-        li.classList.toggle('print-unchecked', !cb.checked);
-
-        const inp = li.querySelector('.spec-input');
-        if (inp) {
-          const span = document.createElement('span');
-          span.className = 'spec-print';
-          span.textContent = inp.value;
-          li.querySelector('.item-body')?.appendChild(span);
-        }
-      });
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }).catch(() => {
+      // Fallback for environments without clipboard API
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
     });
-
-    window.addEventListener('afterprint', () => {
-      document.querySelectorAll('.spec-print').forEach(span => span.remove());
-      document.querySelectorAll('.checklist li').forEach(li => li.classList.remove('print-unchecked'));
-    });
-
-    document.querySelectorAll('.checklist li').forEach(li => {
-      const cb = li.querySelector('input[type="checkbox"]');
-      const label = li.querySelector('label');
-
-      const wrapper = document.createElement('div');
-      wrapper.className = 'item-body';
-      li.insertBefore(wrapper, label);
-      wrapper.appendChild(label);
-
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.id = cb.id + '-note';
-      input.className = 'spec-input';
-
-      const suggestions = RECS[cb.id] || 'Confirmed|Pending|Not applicable|Owner assigned|Needs review';
-      const datalistId = cb.id + '-options';
-      const datalist = document.createElement('datalist');
-      datalist.id = datalistId;
-
-      suggestions.split('|').forEach(item => {
-        const option = document.createElement('option');
-        option.value = item.trim();
-        datalist.appendChild(option);
-      });
-
-      input.setAttribute('list', datalistId);
-      input.placeholder = 'Choose an option or type your own note...';
-
-      const saved = localStorage.getItem(input.id);
-      if (saved) input.value = saved;
-
-      input.addEventListener('input', () => localStorage.setItem(input.id, input.value));
-
-      wrapper.appendChild(datalist);
-      wrapper.appendChild(input);
-    });
-
-    SECTIONS.forEach(({ prefix, count }) => {
-      getCheckboxes(prefix, count).forEach(cb => {
-        cb.addEventListener('change', () => {
-          saveState();
-          updateProgress();
-          syncCheckedClasses();
-        });
-      });
-    });
-
-    loadState();
-    updateProgress();
-    syncCheckedClasses();
-  </script>
+  });
+</script>
 </body>
 </html>
